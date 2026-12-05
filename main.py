@@ -26,7 +26,19 @@ PITCH = (
 )
 
 
+def _validate_pitch() -> None:
+    """Fail loudly instead of writing an entry the gate would refuse."""
+    lines = PITCH.rstrip("\n").split("\n")
+    if len(lines) != 4:
+        raise SystemExit("pitch must be exactly four lines")
+    if not 1 <= len(PITCH) <= 800:
+        raise SystemExit("pitch must be 1-800 characters")
+    if len(PITCH.split()) > 120:
+        raise SystemExit("pitch must be at most 120 words")
+
+
 def main() -> None:
+    _validate_pitch()
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "output")
     os.makedirs(output_dir, exist_ok=True)
     path = os.path.join(output_dir, "entry.txt")
